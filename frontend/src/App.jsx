@@ -1,22 +1,19 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Login from './pages/Login';
 import Register from './pages/Register';
 
 function App() {
-  const [currentPage, setCurrentPage] = useState('login');
-
-  const handleNavigate = (page) => {
-    setCurrentPage(page);
-  };
-
   return (
-    <>
-      {currentPage === 'login' ? (
-        <Login onNavigate={handleNavigate} />
-      ) : (
-        <Register onNavigate={handleNavigate} />
-      )}
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        
+        {/* Default redirect to login for P1 demo */}
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
